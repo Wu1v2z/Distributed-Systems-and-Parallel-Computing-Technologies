@@ -190,6 +190,35 @@
       "dependsOn": "ЛР6: зібрати",
       "group": "test",
       "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Додаткове GPU: зібрати",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/gpu-task/GpuTask.csproj",
+        "-c",
+        "Release"
+      ],
+      "group": "build",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Додаткове GPU: запустити експеримент",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "-c",
+        "Release",
+        "--no-build",
+        "--project",
+        "${workspaceFolder}/gpu-task/GpuTask.csproj"
+      ],
+      "dependsOn": "Додаткове GPU: зібрати",
+      "group": "test",
+      "problemMatcher": "$msCompile"
     }
   ]
 }

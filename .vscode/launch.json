@@ -72,6 +72,16 @@
       "cwd": "${workspaceFolder}/lab6",
       "console": "integratedTerminal",
       "stopAtEntry": false
+    },
+    {
+      "name": "Додаткове — GPU-підсумовування",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Додаткове GPU: зібрати",
+      "program": "${workspaceFolder}/gpu-task/bin/Release/net8.0/GpuTask.dll",
+      "cwd": "${workspaceFolder}/gpu-task",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
     }
   ]
 }
