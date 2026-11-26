@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.20)
+project(quadratic_sieve LANGUAGES CXX)
+
+find_path(BOOST_INCLUDE_DIR boost/multiprecision/cpp_int.hpp REQUIRED)
+find_package(OpenMP REQUIRED COMPONENTS CXX)
+
+add_executable(qs main.cpp)
+target_compile_features(qs PRIVATE cxx_std_20)
+target_include_directories(qs SYSTEM PRIVATE "${BOOST_INCLUDE_DIR}")
+if(MINGW)
+    target_compile_options(qs PRIVATE -fopenmp)
+    target_link_options(qs PRIVATE -fopenmp -static)
+else()
+    target_link_libraries(qs PRIVATE OpenMP::OpenMP_CXX)
+endif()
+if(MSVC)
+    target_compile_options(qs PRIVATE /W4 /EHsc)
+else()
+    target_compile_options(qs PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+enable_testing()
+add_test(NAME factorization COMMAND qs --self-test)

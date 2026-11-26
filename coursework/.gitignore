@@ -1,0 +1,6 @@
+/build/
+/results/
+/figures/
+/qs.exe
+/Demo.exe
+__pycache__/
